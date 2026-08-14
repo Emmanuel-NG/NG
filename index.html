@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduQuest - Application Éducative de Quiz">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#2563eb">
+    <title>EduQuest - Application Éducative</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🎓 EduQuest</h1>
+            <p class="subtitle">Testez vos connaissances</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <div class="welcome-section">
+                    <h2>Bienvenue sur EduQuest!</h2>
+                    <p>Une application éducative pour tester et améliorer vos connaissances à travers des quiz interactifs.</p>
+                </div>
+
+                <div class="categories-section">
+                    <h3>Choisissez une catégorie:</h3>
+                    <div class="categories-grid">
+                        <button class="category-btn" onclick="startQuiz('science')">
+                            <span class="icon">🔬</span>
+                            <span>Sciences</span>
+                        </button>
+                        <button class="category-btn" onclick="startQuiz('histoire')">
+                            <span class="icon">📚</span>
+                            <span>Histoire</span>
+                        </button>
+                        <button class="category-btn" onclick="startQuiz('geographie')">
+                            <span class="icon">🌍</span>
+                            <span>Géographie</span>
+                        </button>
+                        <button class="category-btn" onclick="startQuiz('mathematiques')">
+                            <span class="icon">🔢</span>
+                            <span>Mathématiques</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div id="quiz-page" class="page">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <p id="question-counter" class="question-counter">Question 1/10</p>
+                    </div>
+
+                    <div class="quiz-content">
+                        <h2 id="question-text" class="question-text"></h2>
+                        <div id="answers-container" class="answers-container"></div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button id="prev-btn" class="btn btn-secondary" onclick="previousQuestion()">← Précédent</button>
+                        <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Suivant →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="results-page" class="page">
+                <div class="results-container">
+                    <h2>Résultats du Quiz</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="score-percentage" class="score-text">0%</span>
+                        </div>
+                    </div>
+                    <p id="score-message" class="score-message"></p>
+                    <div id="results-details" class="results-details"></div>
+                    <button class="btn btn-primary" onclick="goHome()">Retour à l'accueil</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
